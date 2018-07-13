@@ -4,17 +4,18 @@ This wiki provides some details behind the controls toolkit for [XrmToolbox](htt
 # Entities List Control
 
 ## **Overview**
-Below is some generated notes from the Visual Studio documentation XML file.  I modified a nice XSLT from Gary Gocek ([http://www.gocek.org/software/visual-studio-xml-doc.xsl](http://www.gocek.org/software/visual-studio-xml-doc.xsl))
+Below is some generated notes from the Visual Studio documentation XML file.  I modified a nice XSLT from Gary Gocek ([http://www.gocek.org/software/visual-studio-xml-doc.xsl](http://www.gocek.org/software/visual-studio-xml-doc.xsl)) to generate some Markdown.
 
 The Futurez.XrmToolbox.Controls namespace contains the EntitiesListControl WinForm User Control.  This control will load a list of Entities for the current connection and expose properties, methods, and events to the parent XrmToolbox plugin control.  This is intended to encapsulate the loading and displaying of Entities on the current connection instance and allow users to select one or more Entities.  Once selected, the hosting XrmToolbox plugin control will have access to the entities loaded, those selected within the control, etc.
 
 The EntitiesListControl can be placed on the XrmToolbox plugin control with little setup.  At a minimum, the Initialize method must be called on the control to pass the parent XrmToolbox plugin control and the active IOrganizationService connection information.  For example:
 `EntitiesListControl.Initialize(this, Service);`
 
-Once initialization is complete 
+Once initialization is complete, the control can operate somewhat independently. The EntitiesListControl contains a toolbar that allows user to load a list of Entities, check/uncheck items in the list, and filter against a text string.  You can also hide the toolbar and perform these actions using the public methods on your control.
+
+The public properties also includes some filters.  You can add filter criteria so that you exclude Entities from the list should that meet your needs.
 
 The solution contains an additional XrmToolbox project for some really simple testing. This demonstrates how to programmatically load the control, apply some filters, and capture the exposed events. 
-
 
 ## **Dependencies**
 The projects have a dependency on the XrmToolbox NuGet package v1.2018.6.25.  You can download it directly here: [XrmToolBoxPackage/1.2018.6.25](https://www.nuget.org/packages/XrmToolBoxPackage/1.2018.6.25)
@@ -58,19 +59,20 @@ _Summary:_ Constructor
 _Param:_ **entity** - 
 
 ## _Properties_
-#### `ColumnDisplayMode` 
+Public properties available on the EntitiesListControl.  
+### `ColumnDisplayMode` 
 _Summary:_ Display additional column details or Name and Entity Logical Name only 
 
-#### `Checkboxes` 
+### `Checkboxes` 
 _Summary:_ Flag indicating whether to display Checkboxes in the ListView control 
 
-#### `EntityTypes` 
+### `EntityTypes` 
 _Summary:_ Defines which Entity types should be loaded on retrieve. 
 
-#### `EntityFilters` 
+### `EntityFilters` 
 _Summary:_ List of Entities to excluded upon retrieval. 
 
-#### `RetrieveAsIfPublished` 
+### `RetrieveAsIfPublished` 
 _Summary:_ Flag indicating whether to retrieve the metadata that has not been published 
 
 #### `GroupByType` 
@@ -89,52 +91,38 @@ _Summary:_ The currently selected EntityMetadata object in the ListView
 _Summary:_ List of all loaded EntityMetadata objects for the current connection 
 
 ## __Methods__
+Public methods for actions available on the EntitiesListControl 
 
 #### `Initialize(XrmToolBox.Extensibility.PluginControlBase,Microsoft.Xrm.Sdk.IOrganizationService)` 
 _Summary:_ Initialize the control with the parent XrmToolbox control and the active Organization Service 
 _Param:_ **parent** - Reference to the containing XrmToolbox control
 _Param:_ **service** - reference to the active IOrganizationService
-
-#### `Close()` 
-_Summary:_ Close the control and release all resources 
-
-#### `ClearData()` 
-_Summary:_ Clear out the saved entities list and update the ListView 
+_Exception:_  (T:System.InvalidOperationException) Will be thrown if either parameter is null.
 
 #### `LoadData()` 
 _Summary:_ Load the Entities using the current IOrganizationService. The call is asynchronous and will leverage the WorkAsync object on the parent XrmToolbox control 
+_Exception:_  (T:System.InvalidOperationException) Will be thrown if the Initialize has not been called.
+
+#### `ClearData()` 
+_Summary:_ Clear out the saved entities list and update the ListView 
 
 #### `UpdateConnection(Microsoft.Xrm.Sdk.IOrganizationService)` 
 _Summary:_ Update the active connection and IOrganizationService reference for the control This will clear the current list of EntityMetadata objects in the ListView. 
 _Param:_ **newService** - New active instance of the IOrganizationService
 
-#### `EntitySelectedDelegate` 
-_Summary:_ Event handler definition for the EntitySelected change event 
-_Param:_ **entity** - List of selected EntityMetadata objects
-
-#### `LoadEntitiesCompleteDelegate` 
-_Summary:_ Event handler definition for the LoadEntitiesComplete change event 
-_Param:_ **entites** - List of all loaded EntityMetadata objects
-
-#### `PopulateListView()` 
-_Summary:_ Load the Entities into the list view, binding the columns based on the control properties 
-
-#### `SetUpListViewColumns()` 
-_Summary:_ Set up the list view columns based on the ColumnDisplayMode and Groups options 
-
-#### `ToolStripTextFilter_TextChanged(System.Object,System.EventArgs)` 
-_Summary:_ Handle the filter text changed event. Apply current filter text to the ListView 
-_Param:_ **sender** - event sender object
-_Param:_ **e** - event args object
-
-#### `ToolButtonLoadEntities_Click(System.Object,System.EventArgs)` 
-_Summary:_ Hanlde the LoadEntites tool button click and load all entities from the connected instance 
-_Param:_ **sender** - event sender object
-_Param:_ **e** - event args object
-
 #### `FilterEntitiesList(System.String)` 
 _Summary:_ Filter the entities list against the provided string 
 
+#### `Close()` 
+_Summary:_ Close the control and release all resources 
+
+#### `CheckAll()` 
+_Summary:_ Check all items in the ListView 
+
+#### `CheckNone()` 
+_Summary:_ Uncheck all items in the ListView 
+
+## Helper Classes
 ### Class: ConfigurationInfo
 #### `FilterEntity(System.String)` 
 _Summary:_ Helper method that will tell whether to filter a given Entity based on its Logical Name 
@@ -148,5 +136,4 @@ _Param:_ **filters** - Filter Info collection
 
 ### Class: ListViewItemComparer
 #### `ListViewItemComparer` 
-_Summary:_ ListView Item Compare taken from XrmToolbox: [ListViewItemComparer.cs](https://github.com/MscrmTools/XrmToolBox/blob/master/Plugins/MsCrmTools.MetadataDocumentGenerator/Helper/ListViewItemComparer.cs)
-
+_Summary:_ Helper class that will allow the ListView to sort without crashing!  ListView Item Compare taken from XrmToolbox: [ListViewItemComparer.cs](https://github.com/MscrmTools/XrmToolBox/blob/master/Plugins/MsCrmTools.MetadataDocumentGenerator/Helper/ListViewItemComparer.cs)
