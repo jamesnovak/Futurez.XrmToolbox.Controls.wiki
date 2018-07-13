@@ -1,17 +1,22 @@
 # Welcome to the Futurez.XrmToolbox.Controls wiki!
 This wiki provides some details behind the controls toolkit for [XrmToolbox](http://www.XrmToolbox.com) plugins.  The first release contains the Entities list view control.  More to come!
 
-# Entities List control
+# Entities List Control
 
 ## **Overview**
 Below is some generated notes from the Visual Studio documentation XML file.  I modified a nice XSLT from Gary Gocek ([http://www.gocek.org/software/visual-studio-xml-doc.xsl](http://www.gocek.org/software/visual-studio-xml-doc.xsl))
 
-The Futurez.XrmToolbox.Controls namespace contains the 
+The Futurez.XrmToolbox.Controls namespace contains the EntitiesListControl WinForm User Control.  This control will load a list of Entities for the current connection and expose properties, methods, and events to the parent XrmToolbox plugin control.  This is intended to encapsulate the loading and displaying of Entities on the current connection instance and allow users to select one or more Entities.  Once selected, the hosting XrmToolbox plugin control will have access to the entities loaded, those selected within the control, etc.
 
-The solution contains an additional XrmToolbox project for some really simple testing.  This demonstrates how to programmatically load the control, apply some filters, and capture the exposed events.
+The EntitiesListControl can be placed on the XrmToolbox plugin control with little setup.  At a minimum, the Initialize method must be called on the control to pass the parent XrmToolbox plugin control and the active IOrganizationService connection information.  For example:
+`EntitiesListControl.Initialize(this, Service);`
+
+Once initialization is complete 
+
+The solution contains an additional XrmToolbox project for some really simple testing. This demonstrates how to programmatically load the control, apply some filters, and capture the exposed events. 
 
 
-## Dependencies
+## **Dependencies**
 The projects have a dependency on the XrmToolbox NuGet package v1.2018.6.25.  You can download it directly here: [XrmToolBoxPackage/1.2018.6.25](https://www.nuget.org/packages/XrmToolBoxPackage/1.2018.6.25)
 
 ## _Events_
