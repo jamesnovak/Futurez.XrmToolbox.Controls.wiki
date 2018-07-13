@@ -1,20 +1,26 @@
 # Welcome to the Futurez.XrmToolbox.Controls wiki!
-This wiki provides some details behind the controls toolkit for [XrmToolbox](http://www.XrmToolbox.com) plugins.  The first release contains the Entities list view control.  More to come!
+
+This wiki provides some details behind the [Futurez Consulting](http://www.FuturezConsulting.com) controls toolkit for [XrmToolbox](http://www.XrmToolbox.com) plugins.  The first release contains the Entities list view control.  More controls to come!
+
+In the meantime, please provide any feedback such as questions, bugs, or general feedback in the [Issues](https://github.com/jamesnovak/Futurez.XrmToolbox.Controls/issues) section of this repository.
 
 # Entities List Control
 
 ## **Overview**
-The Futurez.XrmToolbox.Controls namespace contains the EntitiesListControl WinForm User Control.  This control will load a list of Entities for the current connection and expose properties, methods, and events to the parent XrmToolbox plugin control.  This is intended to encapsulate the loading and displaying of Entities on the current connection instance and allow users to select one or more Entities.  Once selected, the hosting XrmToolbox plugin control will have access to the entities loaded, those selected within the control, etc.
+The Futurez.XrmToolbox.Controls solution contains the EntitiesListControl WinForm User Control. This control will load a list of Entities for the current connection and expose properties, methods, and events to the parent XrmToolbox plugin control.  This is intended to encapsulate the loading and displaying of Entities on the current connection instance and allow users to select one or more Entities.  Once selected, the hosting XrmToolbox plugin control will have access to the entities loaded, those selected within the control, etc.
 
 The EntitiesListControl can be placed on the XrmToolbox plugin control with little setup.  At a minimum, the Initialize method must be called on the control to pass the parent XrmToolbox plugin control and the active IOrganizationService connection information.  For example:
+
 `EntitiesListControl.Initialize(this, Service);`
 
 Once initialization is complete, the control can operate somewhat independently. The EntitiesListControl contains a toolbar that allows user to load a list of Entities, check/uncheck items in the list, and filter against a text string.
 
 If your plugin requires some control over how the list operates, the properties and methods offer some control. You can hide the toolbar and perform these actions using the public methods on your control.  For example, if you hide the toolbar, you can programmatically load the list of Entities with the following line of code: 
+
 `EntitiesListControl.LoadData();`
 
 In addition to the toolbar display, the public properties provide control over display and behavior.  For example, you can hide the checkboxes for single selection and show a "compact" view of only the Display Name and Schema Name for each Entity. You can also filter the list of Entities being returned through filter criteria added upon initialization.  This allows excluding Entities from the list should that meet your needs.  For example: 
+
     `// initialize the user control with the connection and parent reference`
     `EntitiesListControl.Initialize(this, Service);`
 
@@ -24,14 +30,13 @@ In addition to the toolbar display, the public properties provide control over d
          `FilterString = "futz_"`
          `});`
 
-The solution contains an additional XrmToolbox project for some really simple testing. This demonstrates how to programmatically load the control, apply some filters, and capture the exposed events. 
+All of the public methods, properties, and events are listed in the **Interface** section below.  The solution contains an additional XrmToolbox project for some really simple testing. This demonstrates how to programmatically load the control, apply some filters, and capture the exposed events.  Right now, it's fairly simple but it will given an idea of how to set up the control.
 
 ## **Dependencies**
 The projects have a dependency on the XrmToolbox NuGet package v1.2018.6.25.  You can download it directly here: [XrmToolBoxPackage/1.2018.6.25](https://www.nuget.org/packages/XrmToolBoxPackage/1.2018.6.25)
 
 ## **Interface**
 Below is some generated notes from the Visual Studio documentation XML file.  I modified a nice XSLT from Gary Gocek ([http://www.gocek.org/software/visual-studio-xml-doc.xsl](http://www.gocek.org/software/visual-studio-xml-doc.xsl)) to generate some Markdown.
-
 
 ## _Properties_
 Public properties available on the EntitiesListControl.  
