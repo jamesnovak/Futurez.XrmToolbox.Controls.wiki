@@ -4,59 +4,34 @@ This wiki provides some details behind the controls toolkit for [XrmToolbox](htt
 # Entities List Control
 
 ## **Overview**
-Below is some generated notes from the Visual Studio documentation XML file.  I modified a nice XSLT from Gary Gocek ([http://www.gocek.org/software/visual-studio-xml-doc.xsl](http://www.gocek.org/software/visual-studio-xml-doc.xsl)) to generate some Markdown.
-
 The Futurez.XrmToolbox.Controls namespace contains the EntitiesListControl WinForm User Control.  This control will load a list of Entities for the current connection and expose properties, methods, and events to the parent XrmToolbox plugin control.  This is intended to encapsulate the loading and displaying of Entities on the current connection instance and allow users to select one or more Entities.  Once selected, the hosting XrmToolbox plugin control will have access to the entities loaded, those selected within the control, etc.
 
 The EntitiesListControl can be placed on the XrmToolbox plugin control with little setup.  At a minimum, the Initialize method must be called on the control to pass the parent XrmToolbox plugin control and the active IOrganizationService connection information.  For example:
 `EntitiesListControl.Initialize(this, Service);`
 
-Once initialization is complete, the control can operate somewhat independently. The EntitiesListControl contains a toolbar that allows user to load a list of Entities, check/uncheck items in the list, and filter against a text string.  You can also hide the toolbar and perform these actions using the public methods on your control.
+Once initialization is complete, the control can operate somewhat independently. The EntitiesListControl contains a toolbar that allows user to load a list of Entities, check/uncheck items in the list, and filter against a text string.
 
-The public properties also includes some filters.  You can add filter criteria so that you exclude Entities from the list should that meet your needs.
+If your plugin requires some control over how the list operates, the properties and methods offer some control. You can hide the toolbar and perform these actions using the public methods on your control.  For example, if you hide the toolbar, you can programmatically load the list of Entities with the following line of code: 
+`EntitiesListControl.LoadData();`
+
+In addition to the toolbar display, the public properties provide control over display and behavior.  For example, you can hide the checkboxes for single selection and show a "compact" view of only the Display Name and Schema Name for each Entity. You can also filter the list of Entities being returned through filter criteria added upon initialization.  This allows excluding Entities from the list should that meet your needs.  For example: 
+    `// initialize the user control with the connection and parent reference`
+    `EntitiesListControl.Initialize(this, Service);`
+
+    `// apply some Entity Filters.  Do not load entities from the futz_ publisher.`
+    `EntitiesListControl.EntityFilters.Add(new FilterInfo() {`
+         `FilterMatchType = EnumFilterMatchType.StartsWith,`
+         `FilterString = "futz_"`
+         `});`
 
 The solution contains an additional XrmToolbox project for some really simple testing. This demonstrates how to programmatically load the control, apply some filters, and capture the exposed events. 
 
 ## **Dependencies**
 The projects have a dependency on the XrmToolbox NuGet package v1.2018.6.25.  You can download it directly here: [XrmToolBoxPackage/1.2018.6.25](https://www.nuget.org/packages/XrmToolBoxPackage/1.2018.6.25)
 
-## _Events_
+## **Interface**
+Below is some generated notes from the Visual Studio documentation XML file.  I modified a nice XSLT from Gary Gocek ([http://www.gocek.org/software/visual-studio-xml-doc.xsl](http://www.gocek.org/software/visual-studio-xml-doc.xsl)) to generate some Markdown.
 
-### Class: EntitiesListControl
-#### `ProgressChanged` 
-_Summary:_ Event fired when the progress changes for an async event 
-
-### Class: EntitiesListControl
-#### `InitializeComplete` 
-_Summary:_ Event fired when Initialize() completes 
-
-#### `LoadDataComplete` 
-_Summary:_ Event that fires when () completes 
-
-#### `ClearDataComplete` 
-_Summary:_ Event that fires when ClearData() completes 
-
-#### `CloseComplete` 
-_Summary:_ Event that fires when Close() completes 
-
-#### `SelectedItemChanged` 
-_Summary:_ Event that fires when the Selected Item changes 
-
-#### `CheckedItemsChanged` 
-_Summary:_ Event that fires when the list of Checked Items changes 
-
-#### `FilterEntitiesListComplete` 
-_Summary:_ Event that fires when FilterEntitiesList() completes 
-
-#### `SelectedItemChangedEventArgs` 
-_Summary:_ Event Arguments for the Selected Item Changed event that provides the new Selected EntityMetadata object 
-
-#### `SelectedItemChangedEventArgs.Entity` 
-_Summary:_ The new Selected EntityMetadata object 
-
-#### `SelectedItemChangedEventArgs.#ctor(Microsoft.Xrm.Sdk.Metadata.EntityMetadata)` 
-_Summary:_ Constructor 
-_Param:_ **entity** - 
 
 ## _Properties_
 Public properties available on the EntitiesListControl.  
@@ -121,6 +96,45 @@ _Summary:_ Check all items in the ListView
 
 #### `CheckNone()` 
 _Summary:_ Uncheck all items in the ListView 
+
+## _Events_
+
+### Class: EntitiesListControl
+#### `ProgressChanged` 
+_Summary:_ Event fired when the progress changes for an async event 
+
+### Class: EntitiesListControl
+#### `InitializeComplete` 
+_Summary:_ Event fired when Initialize() completes 
+
+#### `LoadDataComplete` 
+_Summary:_ Event that fires when () completes 
+
+#### `ClearDataComplete` 
+_Summary:_ Event that fires when ClearData() completes 
+
+#### `CloseComplete` 
+_Summary:_ Event that fires when Close() completes 
+
+#### `SelectedItemChanged` 
+_Summary:_ Event that fires when the Selected Item changes 
+
+#### `CheckedItemsChanged` 
+_Summary:_ Event that fires when the list of Checked Items changes 
+
+#### `FilterEntitiesListComplete` 
+_Summary:_ Event that fires when FilterEntitiesList() completes 
+
+#### `SelectedItemChangedEventArgs` 
+_Summary:_ Event Arguments for the Selected Item Changed event that provides the new Selected EntityMetadata object 
+
+#### `SelectedItemChangedEventArgs.Entity` 
+_Summary:_ The new Selected EntityMetadata object 
+
+#### `SelectedItemChangedEventArgs.#ctor(Microsoft.Xrm.Sdk.Metadata.EntityMetadata)` 
+_Summary:_ Constructor 
+_Param:_ **entity** - 
+
 
 ## Helper Classes
 ### Class: ConfigurationInfo
