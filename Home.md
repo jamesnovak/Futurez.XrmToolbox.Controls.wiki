@@ -1,9 +1,19 @@
 # Welcome to the Futurez.XrmToolbox.Controls wiki!
 This wiki provides some details behind the controls toolkit for [XrmToolbox](http://www.XrmToolbox.com) plugins.  The first release contains the Entities list view control.  More to come!
 
-# Entities List View control 
+# Entities List control
+
 ## **Overview**
 Below is some generated notes from the Visual Studio documentation XML file.  I modified a nice XSLT from Gary Gocek ([http://www.gocek.org/software/visual-studio-xml-doc.xsl](http://www.gocek.org/software/visual-studio-xml-doc.xsl))
+
+The Futurez.XrmToolbox.Controls namespace contains the 
+
+The solution contains an additional XrmToolbox project for some really simple testing.  This demonstrates how to programmatically load the control, apply some filters, and capture the exposed events.
+
+
+## Dependencies
+The projects have a dependency on the XrmToolbox NuGet package v1.2018.6.25.  You can download it directly here: [XrmToolBoxPackage/1.2018.6.25](https://www.nuget.org/packages/XrmToolBoxPackage/1.2018.6.25)
+
 ## _Events_
 
 ### Class: EntitiesListControl
@@ -134,12 +144,4 @@ _Param:_ **filters** - Filter Info collection
 ### Class: ListViewItemComparer
 #### `ListViewItemComparer` 
 _Summary:_ ListView Item Compare taken from XrmToolbox: [ListViewItemComparer.cs](https://github.com/MscrmTools/XrmToolBox/blob/master/Plugins/MsCrmTools.MetadataDocumentGenerator/Helper/ListViewItemComparer.cs)
-
-### Dependencies
-The projects have a dependency on the XrmToolbox NuGet package v1.2018.6.25.  You can download it directly here: [XrmToolBoxPackage/1.2018.6.25](https://www.nuget.org/packages/XrmToolBoxPackage/1.2018.6.25)
-
-### Additional Notes
-The solution contains an additional XrmToolbox project for some really simple testing.  This demonstrates how to programmatically load the control, apply some filters, and capture the exposed events.
-
-
 
