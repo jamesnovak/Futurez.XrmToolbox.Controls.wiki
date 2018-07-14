@@ -78,20 +78,25 @@ _Summary:_ List of all loaded EntityMetadata objects for the current connection
 Public methods for actions available on the EntitiesListControl 
 
 #### `Initialize(XrmToolBox.Extensibility.PluginControlBase,Microsoft.Xrm.Sdk.IOrganizationService)` 
-_Summary:_ Initialize the control with the parent XrmToolbox control and the active Organization Service 
+_Summary:_ Initialize the control with the parent XrmToolbox control and the active Organization Service
+
 _Param:_ **parent** - Reference to the containing XrmToolbox control
+
 _Param:_ **service** - reference to the active IOrganizationService
+
 _Exception:_  (T:System.InvalidOperationException) Will be thrown if either parameter is null.
 
 #### `LoadData()` 
 _Summary:_ Load the Entities using the current IOrganizationService. The call is asynchronous and will leverage the WorkAsync object on the parent XrmToolbox control 
+
 _Exception:_  (T:System.InvalidOperationException) Will be thrown if the Initialize has not been called.
 
 #### `ClearData()` 
 _Summary:_ Clear out the saved entities list and update the ListView 
 
 #### `UpdateConnection(Microsoft.Xrm.Sdk.IOrganizationService)` 
-_Summary:_ Update the active connection and IOrganizationService reference for the control This will clear the current list of EntityMetadata objects in the ListView. 
+_Summary:_ Update the active connection and IOrganizationService reference for the control This will clear the current list of EntityMetadata objects in the ListView.
+
 _Param:_ **newService** - New active instance of the IOrganizationService
 
 #### `FilterEntitiesList(System.String)` 
