@@ -39,6 +39,7 @@ The projects have a dependency on the XrmToolbox NuGet package v1.2018.6.25.  Yo
 
 ## **Interface**
 Below is some generated notes from the Visual Studio documentation XML file.  (I modified a nice XSLT from Gary Gocek ([http://www.gocek.org/software/visual-studio-xml-doc.xsl](http://www.gocek.org/software/visual-studio-xml-doc.xsl)) to generate some Markdown.)
+
 More details will be provided as testing continues and code is updated.
 
 ## _Properties_
@@ -72,7 +73,6 @@ _Summary:_ The currently selected EntityMetadata object in the ListView
 
 #### `AllEntities` 
 _Summary:_ List of all loaded EntityMetadata objects for the current connection 
-
 
 ## __Methods__
 Public methods for actions available on the EntitiesListControl 
@@ -115,7 +115,7 @@ _Summary:_ Event fired when the progress changes for an async event
 _Summary:_ Event fired when Initialize() completes 
 
 #### `LoadDataComplete` 
-_Summary:_ Event that fires when () completes 
+_Summary:_ Event that fires when LoadData() completes 
 
 #### `ClearDataComplete` 
 _Summary:_ Event that fires when ClearData() completes 
@@ -132,8 +132,6 @@ _Summary:_ Event that fires when the list of Checked Items changes
 #### `FilterEntitiesListComplete` 
 _Summary:_ Event that fires when FilterEntitiesList() completes 
 
-#### `SelectedItemChangedEventArgs` 
-_Summary:_ Event Arguments for the Selected Item Changed event that provides the new Selected EntityMetadata object 
 
 ## Helper Classes
 Some additional helper classes used in the configuration 
