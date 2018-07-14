@@ -11,26 +11,28 @@ The Futurez.XrmToolbox.Controls solution contains the EntitiesListControl WinFor
 
 The EntitiesListControl can be placed on the XrmToolbox plugin control with little setup.  At a minimum, the Initialize method must be called on the control to pass the parent XrmToolbox plugin control and the active IOrganizationService connection information.  For example:
 
-`EntitiesListControl.Initialize(this, Service);`
+    EntitiesListControl.Initialize(this, Service);
 
 Once initialization is complete, the control can operate somewhat independently. The EntitiesListControl contains a toolbar that allows user to load a list of Entities, check/uncheck items in the list, and filter against a text string.
 
 If your plugin requires some control over how the list operates, the properties and methods offer some control. You can hide the toolbar and perform these actions using the public methods on your control.  For example, if you hide the toolbar, you can programmatically load the list of Entities with the following line of code: 
 
-`EntitiesListControl.LoadData();`
+    EntitiesListControl.LoadData();
 
 In addition to the toolbar display, the public properties provide control over display and behavior.  For example, you can hide the checkboxes for single selection and show a "compact" view of only the Display Name and Schema Name for each Entity. You can also filter the list of Entities being returned through filter criteria added upon initialization.  This allows excluding Entities from the list should that meet your needs.  For example: 
 
-    `// initialize the user control with the connection and parent reference`
-    `EntitiesListControl.Initialize(this, Service);`
+    // initialize the user control with the connection and parent reference
+    EntitiesListControl.Initialize(this, Service);
 
-    `// apply some Entity Filters.  Do not load entities from the futz_ publisher.`
-    `EntitiesListControl.EntityFilters.Add(new FilterInfo() {`
-         `FilterMatchType = EnumFilterMatchType.StartsWith,`
-         `FilterString = "futz_"`
-         `});`
+    // apply some Entity Filters.  Do not load entities from the futz_ publisher.
+    EntitiesListControl.EntityFilters.Add(new FilterInfo() {
+         FilterMatchType = EnumFilterMatchType.StartsWith,
+         FilterString = "futz_"
+         });
 
-All of the public methods, properties, and events are listed in the **Interface** section below.  The solution contains an additional XrmToolbox project for some really simple testing. This demonstrates how to programmatically load the control, apply some filters, and capture the exposed events.  Right now, it's fairly simple but it will given an idea of how to set up the control.
+Public events also allow the parent XrmToolbox plugin to capture user driven and automated events within the control.  For example, you can capture the completion of the Initialize() or LoadData() completion events that you call manually.  Or you can track the changes in the selected Entity in the list with the SelectedItemChanged event.
+
+All of the public methods, properties, and events are listed in the **Interface** section below.  The solution contains an additional XrmToolbox project for testing. This demonstrates how to programmatically load the control, apply some filters, and capture the exposed events.  Right now, it's fairly simple but it will given an idea of how to set up the control.  Additional updates will occur to the testing plugin as new controls are released.
 
 ## **Dependencies**
 The projects have a dependency on the XrmToolbox NuGet package v1.2018.6.25.  You can download it directly here: [XrmToolBoxPackage/1.2018.6.25](https://www.nuget.org/packages/XrmToolBoxPackage/1.2018.6.25)
@@ -40,19 +42,19 @@ Below is some generated notes from the Visual Studio documentation XML file.  I 
 
 ## _Properties_
 Public properties available on the EntitiesListControl.  
-### `ColumnDisplayMode` 
+#### `ColumnDisplayMode` 
 _Summary:_ Display additional column details or Name and Entity Logical Name only 
 
-### `Checkboxes` 
+#### `Checkboxes` 
 _Summary:_ Flag indicating whether to display Checkboxes in the ListView control 
 
-### `EntityTypes` 
+#### `EntityTypes` 
 _Summary:_ Defines which Entity types should be loaded on retrieve. 
 
-### `EntityFilters` 
+#### `EntityFilters` 
 _Summary:_ List of Entities to excluded upon retrieval. 
 
-### `RetrieveAsIfPublished` 
+#### `RetrieveAsIfPublished` 
 _Summary:_ Flag indicating whether to retrieve the metadata that has not been published 
 
 #### `GroupByType` 
@@ -103,12 +105,10 @@ _Summary:_ Check all items in the ListView
 _Summary:_ Uncheck all items in the ListView 
 
 ## _Events_
-
-### Class: EntitiesListControl
+Events raised by both user interaction or the completion of certain actions.
 #### `ProgressChanged` 
 _Summary:_ Event fired when the progress changes for an async event 
 
-### Class: EntitiesListControl
 #### `InitializeComplete` 
 _Summary:_ Event fired when Initialize() completes 
 
@@ -133,25 +133,9 @@ _Summary:_ Event that fires when FilterEntitiesList() completes
 #### `SelectedItemChangedEventArgs` 
 _Summary:_ Event Arguments for the Selected Item Changed event that provides the new Selected EntityMetadata object 
 
-#### `SelectedItemChangedEventArgs.Entity` 
-_Summary:_ The new Selected EntityMetadata object 
-
-#### `SelectedItemChangedEventArgs.#ctor(Microsoft.Xrm.Sdk.Metadata.EntityMetadata)` 
-_Summary:_ Constructor 
-_Param:_ **entity** - 
-
-
 ## Helper Classes
+Some additional helper classes used in the configuration 
 ### Class: ConfigurationInfo
-#### `FilterEntity(System.String)` 
-_Summary:_ Helper method that will tell whether to filter a given Entity based on its Logical Name 
-_Param:_ **logicalName** - Entity Logical Name
-_Returns:_ 
-
-#### `FilterItem(System.String,System.Collections.Generic.List{Futurez.Xrm.XrmToolbox.Controls.FilterInfo})` 
-_Summary:_ Iterate through all of the filters for the specific item, return true if it matches one of the filter criteria 
-_Param:_ **matchName** - Item to be matched, such as Attribute Schema Name or Entity Logical Name
-_Param:_ **filters** - Filter Info collection
 
 ### Class: ListViewItemComparer
 #### `ListViewItemComparer` 
