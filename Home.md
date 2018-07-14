@@ -4,7 +4,7 @@ This wiki provides some details behind the [Futurez Consulting](http://www.Futur
 
 In the meantime, please provide any feedback such as questions, bugs, or general feedback in the [Issues](https://github.com/jamesnovak/Futurez.XrmToolbox.Controls/issues) section of this repository.
 
-# Entities List Control
+## Entities List Control
 
 ## **Overview**
 The Futurez.XrmToolbox.Controls solution contains the EntitiesListControl WinForm User Control. This control will load a list of Entities for the current connection and expose properties, methods, and events to the parent XrmToolbox plugin control.  This is intended to encapsulate the loading and displaying of Entities on the current connection instance and allow users to select one or more Entities.  Once selected, the hosting XrmToolbox plugin control will have access to the entities loaded, those selected within the control, etc.
