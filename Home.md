@@ -32,13 +32,14 @@ In addition to the toolbar display, the public properties provide control over d
 
 Public events also allow the parent XrmToolbox plugin to capture user driven and automated events within the control.  For example, you can capture the completion of the Initialize() or LoadData() completion events that you call manually.  Or you can track the changes in the selected Entity in the list with the SelectedItemChanged event.
 
-All of the public methods, properties, and events are listed in the **Interface** section below.  The solution contains an additional XrmToolbox project for testing. This demonstrates how to programmatically load the control, apply some filters, and capture the exposed events.  Right now, it's fairly simple but it will given an idea of how to set up the control.  Additional updates will occur to the testing plugin as new controls are released.
+All of the public methods, properties, and events are listed in the **Interface** section below.  The solution contains an additional XrmToolbox project for testing. This demonstrates how to programmatically load the control, apply some filters, and capture the exposed events. The project is currently fairly simple but it will given an idea of how to set up the control.  Additional updates will occur to the testing plugin as new controls are released.
 
 ## **Dependencies**
-The projects have a dependency on the XrmToolbox NuGet package v1.2018.6.25.  You can download it directly here: [XrmToolBoxPackage/1.2018.6.25](https://www.nuget.org/packages/XrmToolBoxPackage/1.2018.6.25)
+The projects have a dependency on the XrmToolbox NuGet package v1.2018.6.25.  You can download it from the Visual Studio online templates or directly at this link: [XrmToolBoxPackage/1.2018.6.25](https://www.nuget.org/packages/XrmToolBoxPackage/1.2018.6.25)
 
 ## **Interface**
-Below is some generated notes from the Visual Studio documentation XML file.  I modified a nice XSLT from Gary Gocek ([http://www.gocek.org/software/visual-studio-xml-doc.xsl](http://www.gocek.org/software/visual-studio-xml-doc.xsl)) to generate some Markdown.
+Below is some generated notes from the Visual Studio documentation XML file.  (I modified a nice XSLT from Gary Gocek ([http://www.gocek.org/software/visual-studio-xml-doc.xsl](http://www.gocek.org/software/visual-studio-xml-doc.xsl)) to generate some Markdown.)
+More details will be provided as testing continues and code is updated.
 
 ## _Properties_
 Public properties available on the EntitiesListControl.  
@@ -71,6 +72,7 @@ _Summary:_ The currently selected EntityMetadata object in the ListView
 
 #### `AllEntities` 
 _Summary:_ List of all loaded EntityMetadata objects for the current connection 
+
 
 ## __Methods__
 Public methods for actions available on the EntitiesListControl 
@@ -135,7 +137,16 @@ _Summary:_ Event Arguments for the Selected Item Changed event that provides the
 
 ## Helper Classes
 Some additional helper classes used in the configuration 
-### Class: ConfigurationInfo
+
+### Class: FilterInfo
+#### `FilterInfo` 
+_Summary:_ Class that provides a method for capturing general filter criteria 
+
+#### `FilterString` 
+_Summary:_ Text that will be matched on the filter 
+
+#### `FilterMatchType` 
+_Summary:_ The type of matching that should be performed. 
 
 ### Class: ListViewItemComparer
 #### `ListViewItemComparer` 
