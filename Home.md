@@ -7,7 +7,7 @@ In the meantime, please provide any feedback such as questions, bugs, or general
 ## Entities List Control
 
 ## **Overview**
-The Futurez.XrmToolbox.Controls solution contains the EntitiesListControl WinForm User Control. This control will load a list of Entities for the current connection and expose properties, methods, and events to the parent XrmToolbox plugin control.  This is intended to encapsulate the loading and displaying of Entities on the current connection instance and allow users to select one or more Entities.  Once selected, the hosting XrmToolbox plugin control will have access to the entities loaded, those selected within the control, etc.
+The [Futurez.XrmToolbox.Controls/tree/master/Futurez.XrmToolbox.Controls](https://github.com/jamesnovak/Futurez.XrmToolbox.Controls/tree/master/Futurez.XrmToolbox.Controls) solution contains the EntitiesListControl WinForm User Control. This control loads a list of Entities for the current connection and exposes properties, methods, and events to the parent XrmToolbox plugin control. This is intended to encapsulate the loading and displaying of Entities on the current connection instance and allow users to select one or more Entities. Once selected, the hosting XrmToolbox plugin control will have access to the entities loaded, those selected within the control, etc.
 
 The EntitiesListControl can be placed on the XrmToolbox plugin control with little setup.  At a minimum, the Initialize method must be called on the control to pass the parent XrmToolbox plugin control and the active IOrganizationService connection information.  For example:
 
@@ -32,7 +32,9 @@ In addition to the toolbar display, the public properties provide control over d
 
 Public events also allow the parent XrmToolbox plugin to capture user driven and automated events within the control.  For example, you can capture the completion of the Initialize() or LoadData() completion events that you call manually.  Or you can track the changes in the selected Entity in the list with the SelectedItemChanged event.
 
-All of the public methods, properties, and events are listed in the **Interface** section below.  The solution contains an additional XrmToolbox project for testing. This demonstrates how to programmatically load the control, apply some filters, and capture the exposed events. The project is currently fairly simple but it will given an idea of how to set up the control.  Additional updates will occur to the testing plugin as new controls are released.
+All of the public methods, properties, and events are listed in the **Interface** section below.
+
+The solution contains an additional XrmToolbox project for testing named [Futurez.XrmToolbox.TestPlugin](https://github.com/jamesnovak/Futurez.XrmToolbox.Controls/tree/master/Futurez.XrmToolbox.TestPlugin). This is a shell XrmToolbox plugin project that references the EntitiesListControl demonstrates how to programmatically load the control, apply some filters, and capture the exposed events.  The control interface provides options to view the control properties at runtime for testing. The project is currently fairly simple but it will given an idea of how to set up the control.  Additional updates will occur to the testing plugin as new controls are released.
 
 ## **Dependencies**
 The projects have a dependency on the XrmToolbox NuGet package v1.2018.6.25.  You can download it from the Visual Studio online templates or directly at this link: [XrmToolBoxPackage/1.2018.6.25](https://www.nuget.org/packages/XrmToolBoxPackage/1.2018.6.25)
