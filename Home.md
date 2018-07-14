@@ -74,7 +74,7 @@ _Summary:_ The currently selected EntityMetadata object in the ListView
 #### `AllEntities` 
 _Summary:_ List of all loaded EntityMetadata objects for the current connection 
 
-## __Methods__
+## _Methods_
 Public methods for actions available on the EntitiesListControl 
 
 #### `Initialize(XrmToolBox.Extensibility.PluginControlBase,Microsoft.Xrm.Sdk.IOrganizationService)` 
