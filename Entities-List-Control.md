@@ -1,4 +1,4 @@
-## `EntitiesListControl.EntitiesListControl`
+## `EntitiesListControl`
 _Summary:_ Shared XrmToolbox Control that will load a list of entities into a ListView control
 
 #### `EntitiesListControl.ProgressChanged`
