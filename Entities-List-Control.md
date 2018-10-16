@@ -26,8 +26,7 @@ In addition to the toolbar display, the public properties provide control over d
 
 Public events also allow the parent XrmToolbox plugin to capture user driven and automated events within the control.  For example, you can capture the completion of the Initialize() or LoadData() completion events that you call manually.  Or you can track the changes in the selected Entity in the list with the SelectedItemChanged event.
 
-All of the public methods, properties, and events are listed in the **Interface** section below.
-
+All public methods, properties, and events are listed in the following section.
 
 ## **Interface**
 Below is some generated notes from the Visual Studio documentation XML file.  (I modified a nice XSLT from Gary Gocek ([http://www.gocek.org/software/visual-studio-xml-doc.xsl](http://www.gocek.org/software/visual-studio-xml-doc.xsl)) to generate some Markdown.)
