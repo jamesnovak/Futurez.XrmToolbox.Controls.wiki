@@ -2,6 +2,7 @@
 _Summary:_ Shared XrmToolbox Control that will load a list of entities into a Dropdown control
 
 ### _Properties_
+Public properties available on the EntitiesDropdownControl.
 
 #### `EntitiesDropdownControl.SelectedEntity`
 _Summary:_ The currently selected EntityMetadata object in the ListView
