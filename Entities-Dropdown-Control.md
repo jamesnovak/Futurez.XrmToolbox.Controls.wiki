@@ -1,77 +1,58 @@
-## `EntitiesDropdownControl`
-_Summary:_ Shared XrmToolbox Control that will load a list of entities into a Dropdown control
+## Entities Dropdown Control
+Shared XrmToolbox Control that will load a list of entities into a Dropdown control
+![Entities Dropdown Control](https://i0.wp.com/futurezconsulting.com/wp-content/uploads/2018/10/Entity-Dropdown-Control.png)
 
 ### _Properties_
 Public properties available on the EntitiesDropdownControl.
 
-#### `EntitiesDropdownControl.SelectedEntity`
+#### `SelectedEntity`
 _Summary:_ The currently selected EntityMetadata object in the ListView
 
-#### `EntitiesDropdownControl.AllEntities`
+#### `AllEntities`
 _Summary:_ List of all loaded EntityMetadata objects for the current connection
 
-## _Methods_
+### _Methods_
 Public methods for actions available on the EntitiesDropdownControl
 
-#### `EntitiesDropdownControl.ClearData()`
+#### `ClearData()`
 _Summary:_ Clear all loaded data in your control
 
-#### `EntitiesDropdownControl.Close()`
+#### `Close()`
 _Summary:_ Close the control and release anything that might be hanging around
 
-#### `EntitiesDropdownControl.Initialize(XrmToolBox.Extensibility.PluginControlBase,Microsoft.Xrm.Sdk.IOrganizationService)`
+#### `Initialize(XrmToolBox.Extensibility.PluginControlBase,Microsoft.Xrm.Sdk.IOrganizationService)`
 _Summary:_ Initialize the control with parent and service references
 _Param:_ **parent** - 
 _Param:_ **service** - 
 
-#### `EntitiesDropdownControl.LoadData()`
+#### `LoadData()`
 _Summary:_ Load the list of entities
 
-#### `EntitiesDropdownControl.UpdateConnection(Microsoft.Xrm.Sdk.IOrganizationService)`
+#### `UpdateConnection(Microsoft.Xrm.Sdk.IOrganizationService)`
 _Summary:_ Handle the updated connection
 _Param:_ **newService** - Reference to the new IOrganizationService
 
-#### `EntitiesDropdownControl.Dispose(System.Boolean)`
+#### `Dispose(System.Boolean)`
 _Summary:_ Clean up any resources being used.
 _Param:_ **disposing** - true if managed resources should be disposed; otherwise, false.
 
-## _Events_
+### _Events_
 Events raised by both user interaction or the completion of certain actions.
 
-#### `EntitiesDropdownControl.ProgressChanged`
+#### `ProgressChanged`
 _Summary:_ Event fired when the progress changes for an async event
 
-#### `EntitiesDropdownControl.InitializeComplete`
+#### `InitializeComplete`
 _Summary:_ Event fired when Initialize() completes
 
-#### `EntitiesDropdownControl.LoadDataComplete`
+#### `LoadDataComplete`
 _Summary:_ Event that fires when () completes
 
-#### `EntitiesDropdownControl.ClearDataComplete`
+#### `ClearDataComplete`
 _Summary:_ Event that fires when ClearData() completes
 
-#### `EntitiesDropdownControl.CloseComplete`
+#### `CloseComplete`
 _Summary:_ Event that fires when Close() completes
 
-#### `EntitiesDropdownControl.SelectedItemChanged`
+#### `SelectedItemChanged`
 _Summary:_ Event that fires when the Selected Item changes
-
-#### `EntitiesDropdownControl.SelectedItemChangedEventArgs`
-_Summary:_ Event Arguments for the Selected Item Changed event that provides the new Selected EntityMetadata object
-
-#### `EntitiesDropdownControl.SelectedItemChangedEventArgs.Entity`
-_Summary:_ The new Selected EntityMetadata object
-
-
-#### `FilterInfo.FilterInfo`
-_Summary:_ Class that provides a method for capturing general filter criteria
-
-#### `FilterInfo.FilterString`
-_Summary:_ Text that will be matched on the filter
-
-#### `FilterInfo.FilterMatchType`
-_Summary:_ The type of matching that should be performed.
-
-#### `FilterInfo.ToString()`
-_Summary:_ Helper method for formatting the display of the filter criteria
-_Returns:_ 
