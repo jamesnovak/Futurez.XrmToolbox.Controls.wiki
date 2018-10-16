@@ -5,7 +5,7 @@ The [Futurez.XrmToolbox.Controls](https://github.com/jamesnovak/Futurez.XrmToolb
 
 The EntitiesDropdownControl can be placed on the XrmToolbox plugin control with little setup.  At a minimum, the Initialize method must be called on the control to pass the parent XrmToolbox plugin control and the active IOrganizationService connection information.  For example:
 
-    EntitiesListControl.Initialize(this, Service);
+    EntitiesDropdownControl.Initialize(this, Service);
 
 Once initialization is complete, the control can operate somewhat independently. The EntitiesDropdownControl contains a button that allows user to reload a list of Entities.
 
