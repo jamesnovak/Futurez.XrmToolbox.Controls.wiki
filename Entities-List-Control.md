@@ -1,201 +1,158 @@
-## `EntitiesListControl`
-_Summary:_ Shared XrmToolbox Control that will load a list of entities into a ListView control
+## Entities List Control
 
-#### `EntitiesListControl.ProgressChanged`
-_Summary:_ Event fired when the progress changes for an async event
+## **Overview**
+The [Futurez.XrmToolbox.Controls](https://github.com/jamesnovak/Futurez.XrmToolbox.Controls/tree/master/Futurez.XrmToolbox.Controls) solution contains the EntitiesListControl WinForm User Control. This control loads a list of Entities for the current connection and exposes properties, methods, and events to the parent XrmToolbox plugin control. This is intended to encapsulate the loading and displaying of Entities on the current connection instance and allow users to select one or more Entities. Once selected, the hosting XrmToolbox plugin control will have access to the entities loaded, those selected within the control, etc.
 
-#### `EntitiesListControl.InitializeComplete`
-_Summary:_ Event fired when Initialize() completes
+The EntitiesListControl can be placed on the XrmToolbox plugin control with little setup.  At a minimum, the Initialize method must be called on the control to pass the parent XrmToolbox plugin control and the active IOrganizationService connection information.  For example:
 
-#### `EntitiesListControl.LoadDataComplete`
-_Summary:_ Event that fires when () completes
+    EntitiesListControl.Initialize(this, Service);
 
-#### `EntitiesListControl.ClearDataComplete`
-_Summary:_ Event that fires when ClearData() completes
+Once initialization is complete, the control can operate somewhat independently. The EntitiesListControl contains a toolbar that allows user to load a list of Entities, check/uncheck items in the list, and filter against a text string.
 
-#### `EntitiesListControl.CloseComplete`
-_Summary:_ Event that fires when Close() completes
+If your plugin requires some control over how the list operates, the properties and methods offer some control. You can hide the toolbar and perform these actions using the public methods on your control.  For example, if you hide the toolbar, you can programmatically load the list of Entities with the following line of code: 
 
-#### `EntitiesListControl.SelectedItemChanged`
-_Summary:_ Event that fires when the Selected Item changes
+    EntitiesListControl.LoadData();
 
-#### `EntitiesListControl.CheckedItemsChanged`
-_Summary:_ Event that fires when the list of Checked Items changes
+In addition to the toolbar display, the public properties provide control over display and behavior.  For example, you can hide the checkboxes for single selection and show a "compact" view of only the Display Name and Schema Name for each Entity. You can also filter the list of Entities being returned through filter criteria added upon initialization.  This allows excluding Entities from the list should that meet your needs.  For example: 
 
-#### `EntitiesListControl.FilterEntitiesListComplete`
-_Summary:_ Event that fires when FilterEntitiesList() completes
+    // initialize the user control with the connection and parent reference
+    EntitiesListControl.Initialize(this, Service);
 
-#### `EntitiesListControl.SelectedItemChangedEventArgs`
-_Summary:_ Event Arguments for the Selected Item Changed event that provides the new Selected EntityMetadata object
+    // apply some Entity Filters.  Do not load entities from the futz_ publisher.
+    EntitiesListControl.EntityFilters.Add(new FilterInfo() {
+         FilterMatchType = EnumFilterMatchType.StartsWith,
+         FilterString = "futz_"
+         });
 
-#### `EntitiesListControl.SelectedItemChangedEventArgs.Entity`
-_Summary:_ The new Selected EntityMetadata object
+Public events also allow the parent XrmToolbox plugin to capture user driven and automated events within the control.  For example, you can capture the completion of the Initialize() or LoadData() completion events that you call manually.  Or you can track the changes in the selected Entity in the list with the SelectedItemChanged event.
 
-#### `EntitiesListControl.SelectedItemChangedEventArgs.#ctor(Microsoft.Xrm.Sdk.Metadata.EntityMetadata)`
-_Summary:_ Constructor
-_Param:_ **entity** - 
+All of the public methods, properties, and events are listed in the **Interface** section below.
 
-#### `EntitiesListControl.ColumnDisplayMode`
+
+## **Interface**
+Below is some generated notes from the Visual Studio documentation XML file.  (I modified a nice XSLT from Gary Gocek ([http://www.gocek.org/software/visual-studio-xml-doc.xsl](http://www.gocek.org/software/visual-studio-xml-doc.xsl)) to generate some Markdown.)
+
+
+
+### _Properties_
+Public properties available on the EntitiesListControl.
+
+#### `ColumnDisplayMode`
 _Summary:_ Display additional column details or Name and Entity Logical Name only
 
-#### `EntitiesListControl.Checkboxes`
+#### `Checkboxes`
 _Summary:_ Flag indicating whether to display Checkboxes in the ListView control
 
-#### `EntitiesListControl.EntityTypes`
+#### `EntityTypes`
 _Summary:_ Defines which Entity types should be loaded on retrieve.
 
-#### `EntitiesListControl.EntityFilters`
+#### `EntityFilters`
 _Summary:_ List of Entities to excluded upon retrieval.
 
-#### `EntitiesListControl.EntityRequestFilters`
+#### `EntityRequestFilters`
 _Summary:_ List of EntityFilters to be applied on the
 
-#### `EntitiesListControl.RetrieveAsIfPublished`
+#### `RetrieveAsIfPublished`
 _Summary:_ Flag indicating whether to retrieve the metadata that has not been published
 
-#### `EntitiesListControl.GroupByType`
+#### `GroupByType`
 _Summary:_ Flag indicating whether to group the Entities by System or Custom type
 
-#### `EntitiesListControl.DisplayToolbar`
+#### `DisplayToolbar`
 _Summary:_ Toggle the display of the toolbar within the control
 
-#### `EntitiesListControl.ListFilterString`
+#### `ListFilterString`
 _Summary:_ Filter string for the toolbar
 
-#### `EntitiesListControl.ListSortOrder`
+#### `ListSortOrder`
 _Summary:_ Current SortOrder for the Entity List View
 
-#### `EntitiesListControl.ListSortColumn`
+#### `ListSortColumn`
 _Summary:_ Current SortColumn index for the Entity List View
 
-#### `EntitiesListControl.CheckedEntities`
+#### `CheckedEntities`
 _Summary:_ List of all checked EntityMetadata objects in the ListView
 
-#### `EntitiesListControl.SelectedEntity`
+#### `SelectedEntity`
 _Summary:_ The currently selected EntityMetadata object in the ListView
 
-#### `EntitiesListControl.AllEntities`
+#### `AllEntities`
 _Summary:_ List of all loaded EntityMetadata objects for the current connection
 
-#### `EntitiesListControl.#ctor()`
-_Summary:_ Constructor
 
-#### `EntitiesListControl.Initialize(XrmToolBox.Extensibility.PluginControlBase,Microsoft.Xrm.Sdk.IOrganizationService)`
+### _Methods_
+Public methods for actions available on the EntitiesListControl
+
+#### `Initialize(XrmToolBox.Extensibility.PluginControlBase,Microsoft.Xrm.Sdk.IOrganizationService)`
 _Summary:_ Initialize the control with the parent XrmToolbox control and the active Organization Service
 _Param:_ **parent** - Reference to the containing XrmToolbox control
 _Param:_ **service** - reference to the active IOrganizationService
 _Exception:_ (T:System.InvalidOperationException) Will be thrown if the Initialize has not been called.
 
-#### `EntitiesListControl.Close()`
+#### `Close()`
 _Summary:_ Close the control and release all resources
 
-#### `EntitiesListControl.ClearData()`
+#### `ClearData()`
 _Summary:_ Clear out the saved entities list and update the ListView
 
-#### `EntitiesListControl.LoadData()`
+#### `LoadData()`
 _Summary:_ Load the Entities using the current IOrganizationService. The call is asynchronous and will leverage the WorkAsync object on the parent XrmToolbox control
 _Exception:_ (T:System.InvalidOperationException) Will be thrown if the Initialize has not been called.
 
-#### `EntitiesListControl.UpdateConnection(Microsoft.Xrm.Sdk.IOrganizationService)`
+#### `UpdateConnection(Microsoft.Xrm.Sdk.IOrganizationService)`
 _Summary:_ Update the active connection and IOrganizationService reference for the control This will clear the current list of EntityMetadata objects in the ListView.
 _Param:_ **newService** - New active instance of the IOrganizationService
 
-#### `EntitiesListControl.FilterEntitiesList(System.String)`
+#### `FilterEntitiesList(System.String)`
 _Summary:_ Filter the entities list against the provided string
 
-#### `EntitiesListControl.CheckAll()`
+#### `CheckAll()`
 _Summary:_ Check all items in the ListView
 
-#### `EntitiesListControl.CheckEntities(System.Collections.Generic.List{System.String})`
+#### `CheckEntities(System.Collections.Generic.List{System.String})`
 _Summary:_ Check all items in the ListView
 
-#### `EntitiesListControl.CheckNone()`
+#### `CheckNone()`
 _Summary:_ Uncheck all items in the ListView
 
-#### `EntitiesListControl.LoadEntitiesCompleteDelegate`
-_Summary:_ Event handler definition for the LoadEntitiesComplete change event
-_Param:_ **entites** - List of all loaded EntityMetadata objects
-
-#### `EntitiesListControl.LoadEntitiesComplete(System.Collections.Generic.List{Microsoft.Xrm.Sdk.Metadata.EntityMetadata})`
-_Summary:_ Method to handle the Load Data Complete event
-_Param:_ **entities** - 
-
-#### `EntitiesListControl.PopulateListView()`
+#### `PopulateListView()`
 _Summary:_ Load the Entities into the list view, binding the columns based on the control properties
 
-#### `EntitiesListControl.SetUpListViewColumns()`
-_Summary:_ Set up the list view columns based on the ColumnDisplayMode and Groups options
-
-#### `EntitiesListControl.ToolStripTextFilter_TextChanged(System.Object,System.EventArgs)`
-_Summary:_ Handle the filter text changed event. Apply current filter text to the ListView
-_Param:_ **sender** - event sender object
-_Param:_ **e** - event args object
-
-#### `EntitiesListControl.ToolButtonLoadEntities_Click(System.Object,System.EventArgs)`
-_Summary:_ Hanlde the LoadEntites tool button click and load all entities from the connected instance
-_Param:_ **sender** - event sender object
-_Param:_ **e** - event args object
-
-#### `EntitiesListControl.ListViewEntities_ItemChecked(System.Object,System.Windows.Forms.ItemCheckedEventArgs)`
-_Summary:_ Handle the ListView Item Checked event and set the selected list of items
-_Param:_ **sender** - event sender object
-_Param:_ **e** - event args object
-
-#### `EntitiesListControl.ListViewEntities_ItemSelectionChanged(System.Object,System.Windows.Forms.ListViewItemSelectionChangedEventArgs)`
-_Summary:_ Handle the item selection change for the list view
-_Param:_ **sender** - 
-_Param:_ **e** - 
-
-#### `EntitiesListControl.ListViewEntities_ColumnClick(System.Object,System.Windows.Forms.ColumnClickEventArgs)`
-_Summary:_ Handle the column click for the list view
-_Param:_ **sender** - 
-_Param:_ **e** - 
-
-#### `EntitiesListControl.ListViewEntities_KeyUp(System.Object,System.Windows.Forms.KeyEventArgs)`
-_Summary:_ Handle keyboard select all / none
-_Param:_ **sender** - 
-_Param:_ **e** - 
-
-#### `EntitiesListControl.ToggleMainControlsEnabled(System.Boolean)`
-_Summary:_ Toggle main ui elements disabled while we show the results
-_Param:_ **enabled** - 
-
-#### `EntitiesListControl.SortEntitiesList(System.Int32,System.Windows.Forms.SortOrder)`
+#### `SortEntitiesList(System.Int32,System.Windows.Forms.SortOrder)`
 _Summary:_ External method to allow sorting of the Entities List
 _Param:_ **sortColumn** - 
 _Param:_ **sortorder** - 
 
-#### `EntitiesListControl.SortEntitiesList()`
-_Summary:_ Sort the current list of Entities in the ListView
+### _Events_
+Public events for actions available on the EntitiesListControl
 
-#### `EntitiesListControl.SortList(System.Int32,System.Nullable{System.Windows.Forms.SortOrder})`
-_Summary:_ Sort the current list of Entities in the ListView
-_Param:_ **column** - ListView column index to be sorted
-_Param:_ **sortOrder** - 
+#### `ProgressChanged`
+_Summary:_ Event fired when the progress changes for an async event
 
-#### `EntitiesListControl.UpdateSelectedItemsList()`
-_Summary:_ Update the list of selected items based on the list of Checked items in the ListView
+#### `InitializeComplete`
+_Summary:_ Event fired when Initialize() completes
 
-#### `EntitiesListControl.CheckAllNone(System.Boolean)`
-_Summary:_ Toggle all or none checked in the main list view
-_Param:_ **checkAll** - flag indicating whether to check all items in the ListView
+#### `LoadDataComplete`
+_Summary:_ Event that fires when () completes
 
-#### `EntitiesListControl.FilterEntitiesList()`
-_Summary:_ Filter the entities list using the text in the text box.
+#### `ClearDataComplete`
+_Summary:_ Event that fires when ClearData() completes
 
-#### `EntitiesListControl.ResetGroups(System.Collections.Generic.List{System.Windows.Forms.ListViewItem})`
-_Summary:_ Reset the groups on the list view control
-_Param:_ **items** - 
+#### `CloseComplete`
+_Summary:_ Event that fires when Close() completes
 
-#### `EntitiesListControl.components`
-_Summary:_ Required designer variable.
+#### `SelectedItemChanged`
+_Summary:_ Event that fires when the Selected Item changes
 
-#### `EntitiesListControl.Dispose(System.Boolean)`
-_Summary:_ Clean up any resources being used.
-_Param:_ **disposing** - true if managed resources should be disposed; otherwise, false.
+#### `CheckedItemsChanged`
+_Summary:_ Event that fires when the list of Checked Items changes
 
-#### `EntitiesListControl.InitializeComponent()`
-_Summary:_ Required method for Designer support - do not modify the contents of this method with the code editor.
+#### `FilterEntitiesListComplete`
+_Summary:_ Event that fires when FilterEntitiesList() completes
+
+
+## Helper Classes and Enums
+Some additional helper classes used in the configuration 
 
 #### `EnumLoggingLevel.EnumLoggingLevel`
 _Summary:_ Logging level for general actions in the code
@@ -209,68 +166,54 @@ _Summary:_ Display mode for the List View control
 #### `EnumFilterMatchType.EnumFilterMatchType`
 _Summary:_ Type of filter action to be applied for Filter Text
 
-#### `FilterInfo.FilterInfo`
-_Summary:_ Class that provides a method for capturing general filter criteria
+### Class ConfigurationInfo
 
-#### `FilterInfo.FilterString`
-_Summary:_ Text that will be matched on the filter
-
-#### `FilterInfo.FilterMatchType`
-_Summary:_ The type of matching that should be performed.
-
-#### `FilterInfo.ToString()`
-_Summary:_ Helper method for formatting the display of the filter criteria
-_Returns:_ 
-
-#### `ConfigurationInfo.ConfigurationInfo`
+#### `ConfigurationInfo`
 _Summary:_ Helper class to capture general configuration settings
 
-#### `ConfigurationInfo.#ctor()`
-_Summary:_ Constructor
-
-#### `ConfigurationInfo.FilterEntity(System.String)`
+#### `FilterEntity(System.String)`
 _Summary:_ Helper method that will tell whether to filter a given Entity based on its Logical Name
 _Param:_ **logicalName** - Entity Logical Name
 _Returns:_ 
 
-#### `ConfigurationInfo.FilterItem(System.String,System.Collections.Generic.List{Futurez.XrmToolbox.Controls.FilterInfo})`
+#### `FilterItem(System.String,System.Collections.Generic.List{Futurez.XrmToolbox.Controls.FilterInfo})`
 _Summary:_ Iterate through all of the filters for the specific item, return true if it matches one of the filter criteria
 _Param:_ **matchName** - Item to be matched, such as Attribute Schema Name or Entity Logical Name
 _Param:_ **filters** - Filter Info collection
 
-#### `ConfigurationInfo.EntityTypes`
+#### `EntityTypes`
 _Summary:_ Which Entity types should be loaded on retrieve.
 
-#### `ConfigurationInfo.EntityFilters`
+#### `EntityFilters`
 _Summary:_ List of filters to be applied to Entity retrieval and generation. These are Entities that you want to be excluded from the list and not generated in the template.
 
-#### `ConfigurationInfo.EntityRequestFilters`
+#### `EntityRequestFilters`
 _Summary:_ List of EntityFilters to be applied on the
 
-#### `ConfigurationInfo.RetrieveAsIfPublished`
+#### `RetrieveAsIfPublished`
 _Summary:_ Flag indicating whether to retrieve the metadata that has not been published
 
-#### `ConfigurationInfo.ColumnDisplayMode`
+#### `ColumnDisplayMode`
 _Summary:_ Display additional column details or Name and Entity Logical Name only
 
-#### `ConfigurationInfo.LoggingLevel`
+#### `LoggingLevel`
 _Summary:_ Toggle to enable logging while generating the templates
 
-#### `OpenFileNameEditor.OpenFileNameEditor`
-_Summary:_ Helper class that will display the Open File Dialog in the Property Grid thanks to: https://stackoverflow.com/questions/1858960/how-can-i-get-a-propertygrid-to-show-a-savefiledialog
 
-#### `OpenFileNameEditor.GetEditStyle(System.ComponentModel.ITypeDescriptorContext)`
-_Summary:_ Specify the Edit Style for the Property
-_Param:_ **context** - 
-_Returns:_ 
+### Class: FilterInfo
+#### `FilterInfo`
+_Summary:_ Class that provides a method for capturing general filter criteria
 
-#### `OpenFileNameEditor.EditValue(System.ComponentModel.ITypeDescriptorContext,System.IServiceProvider,System.Object)`
-_Summary:_ Override for the EditValue method for the Property control
-_Param:_ **context** - 
-_Param:_ **provider** - 
-_Param:_ **value** - 
-_Returns:_ 
+#### `FilterString`
+_Summary:_ Text that will be matched on the filter
 
-### `ListViewItemComparer.ListViewItemComparer`
+#### `FilterMatchType`
+_Summary:_ The type of matching that should be performed.
+
+#### `ToString()`
+_Summary:_ Helper method for formatting the display of the filter criteria
+
+### Class: ListViewItemComparer
+
+### `ListViewItemComparer`
 _Summary:_ ListView Item Compare taken from XrmToolbox: https://github.com/MscrmTools/XrmToolBox/blob/master/Plugins/MsCrmTools.MetadataDocumentGenerator/Helper/ListViewItemComparer.cs
-
