@@ -10,6 +10,34 @@ _Summary:_ The currently selected EntityMetadata object in the ListView
 #### `EntitiesDropdownControl.AllEntities`
 _Summary:_ List of all loaded EntityMetadata objects for the current connection
 
+## _Methods_
+Public methods for actions available on the EntitiesDropdownControl
+
+#### `EntitiesDropdownControl.ClearData()`
+_Summary:_ Clear all loaded data in your control
+
+#### `EntitiesDropdownControl.Close()`
+_Summary:_ Close the control and release anything that might be hanging around
+
+#### `EntitiesDropdownControl.Initialize(XrmToolBox.Extensibility.PluginControlBase,Microsoft.Xrm.Sdk.IOrganizationService)`
+_Summary:_ Initialize the control with parent and service references
+_Param:_ **parent** - 
+_Param:_ **service** - 
+
+#### `EntitiesDropdownControl.LoadData()`
+_Summary:_ Load the list of entities
+
+#### `EntitiesDropdownControl.UpdateConnection(Microsoft.Xrm.Sdk.IOrganizationService)`
+_Summary:_ Handle the updated connection
+_Param:_ **newService** - Reference to the new IOrganizationService
+
+#### `EntitiesDropdownControl.Dispose(System.Boolean)`
+_Summary:_ Clean up any resources being used.
+_Param:_ **disposing** - true if managed resources should be disposed; otherwise, false.
+
+## _Events_
+Events raised by both user interaction or the completion of certain actions.
+
 #### `EntitiesDropdownControl.ProgressChanged`
 _Summary:_ Event fired when the progress changes for an async event
 
@@ -34,37 +62,6 @@ _Summary:_ Event Arguments for the Selected Item Changed event that provides the
 #### `EntitiesDropdownControl.SelectedItemChangedEventArgs.Entity`
 _Summary:_ The new Selected EntityMetadata object
 
-#### `EntitiesDropdownControl.SelectedItemChangedEventArgs.#ctor(Microsoft.Xrm.Sdk.Metadata.EntityMetadata)`
-_Summary:_ Constructor
-_Param:_ **entity** - 
-
-#### `EntitiesDropdownControl.ClearData()`
-_Summary:_ Clear all loaded data in your control
-
-#### `EntitiesDropdownControl.Close()`
-_Summary:_ Close the control and release anything that might be hanging around
-
-#### `EntitiesDropdownControl.Initialize(XrmToolBox.Extensibility.PluginControlBase,Microsoft.Xrm.Sdk.IOrganizationService)`
-_Summary:_ Initialize the control with parent and service references
-_Param:_ **parent** - 
-_Param:_ **service** - 
-
-#### `EntitiesDropdownControl.LoadData()`
-_Summary:_ Load the list of entities
-
-#### `EntitiesDropdownControl.UpdateConnection(Microsoft.Xrm.Sdk.IOrganizationService)`
-_Summary:_ Handle the updated connection
-_Param:_ **newService** - Reference to the new IOrganizationService
-
-#### `EntitiesDropdownControl.components`
-_Summary:_ Required designer variable.
-
-#### `EntitiesDropdownControl.Dispose(System.Boolean)`
-_Summary:_ Clean up any resources being used.
-_Param:_ **disposing** - true if managed resources should be disposed; otherwise, false.
-
-#### `EntitiesDropdownControl.InitializeComponent()`
-_Summary:_ Required method for Designer support - do not modify the contents of this method with the code editor.
 
 #### `FilterInfo.FilterInfo`
 _Summary:_ Class that provides a method for capturing general filter criteria
