@@ -1,4 +1,4 @@
-## Entities List Control
+# Entities List Control
 
 ## **Overview**
 The [Futurez.XrmToolbox.Controls](https://github.com/jamesnovak/Futurez.XrmToolbox.Controls/tree/master/Futurez.XrmToolbox.Controls) solution contains the EntitiesListControl WinForm User Control. This control loads a list of Entities for the current connection and exposes properties, methods, and events to the parent XrmToolbox plugin control. This is intended to encapsulate the loading and displaying of Entities on the current connection instance and allow users to select one or more Entities. Once selected, the hosting XrmToolbox plugin control will have access to the entities loaded, those selected within the control, etc.
@@ -78,7 +78,6 @@ _Summary:_ The currently selected EntityMetadata object in the ListView
 
 #### `AllEntities`
 _Summary:_ List of all loaded EntityMetadata objects for the current connection
-
 
 ### _Methods_
 Public methods for actions available on the EntitiesListControl
