@@ -1,8 +1,7 @@
-#### `EntitiesDropdownControl.EntitiesDropdownControl`
+## `EntitiesDropdownControl`
 _Summary:_ Shared XrmToolbox Control that will load a list of entities into a Dropdown control
 
-#### `EntitiesDropdownControl.#ctor()`
-_Summary:_ Constructor
+### _Properties_
 
 #### `EntitiesDropdownControl.SelectedEntity`
 _Summary:_ The currently selected EntityMetadata object in the ListView
