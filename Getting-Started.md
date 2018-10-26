@@ -15,16 +15,15 @@ Installation using the command line (current version):
 `Install-Package Futurez.XrmToolbox.Controls -Version 1.2018.10.2`
 
 ## References and Toolbox
-Once installed, you will see your solution references updated:
+Once installed, you will see your solution references updated items in your Visual Studio toolbox pane:
 
-![Updated References](https://futurezconsulting.com/wp-content/uploads/2018/10/Updated-References.png)
-
-You should also see updated references in your Visual Studio toolbox.
-
-![Updated Toolbox](https://futurezconsulting.com/wp-content/uploads/2018/10/Toolbox-Available-Controls.png)
+<div style="vertical-align:top">
+<img align="top" src="https://futurezconsulting.com/wp-content/uploads/2018/10/Updated-References.png" /> 
+<img align="top" src="https://futurezconsulting.com/wp-content/uploads/2018/10/Toolbox-Available-Controls.png" /> 
+</div>
 
 ## Usage
-Each control in the library implements a common interface, IXrmToolboxControl. Each control may extend their public interface, so you can review the control specific wiki pages for those details. The interface includes the following methods and events: 
+Each control provides custom properties and methods and you can review control specific wiki pages for those details. But all controls in the library implement a common interface, IXrmToolboxControl. The interface includes the following methods and events:
 
 #### Methods
 These methods allow you to interact with the control programmatically.
