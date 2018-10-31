@@ -18,7 +18,8 @@ Installation using the command line (current version):
 Once installed, you will see your solution references updated items in your Visual Studio toolbox pane:
 
 <div style="vertical-align:top">
-<img align="top" src="https://futurezconsulting.com/wp-content/uploads/2018/10/Updated-References.png" /> 
+<img align="top" src="https://futurezconsulting.com/wp-content/uploads/2018/10/Updated-References.png" />
+
 <img align="top" src="https://futurezconsulting.com/wp-content/uploads/2018/10/Toolbox-Available-Controls.png" /> 
 </div>
 
