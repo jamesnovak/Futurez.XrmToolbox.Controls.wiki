@@ -5,6 +5,7 @@ This wiki provides some details behind the [Futurez Consulting](http://www.Futur
 In the meantime, please provide any feedback such as questions, bugs, or general feedback in the [Issues](https://github.com/jamesnovak/Futurez.XrmToolbox.Controls/issues) section of this repository.
 
 * [Getting Started](https://github.com/jamesnovak/Futurez.XrmToolbox.Controls/wiki/Getting-Started)
+* [Plugin Test Project](https://github.com/jamesnovak/Futurez.XrmToolbox.Controls/wiki/Testing-Plugin)
 * [Entities List Control](https://github.com/jamesnovak/Futurez.XrmToolbox.Controls/wiki/Entities-List-Control)
 * [Entities Dropdown Control](https://github.com/jamesnovak/Futurez.XrmToolbox.Controls/wiki/Entities-Dropdown-Control)
 
